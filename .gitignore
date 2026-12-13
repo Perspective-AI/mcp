@@ -142,3 +142,6 @@ vite.config.ts.timestamp-*
 
 # MCP bundle output
 *.mcpb
+
+# ChatGPT app upload, built by npm run pack:chatgpt
+/app-*.zip

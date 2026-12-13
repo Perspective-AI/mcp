@@ -5,29 +5,39 @@
   </picture>
 </p>
 
-# Perspective AI MCP Server
+# Perspective AI
 
-> Forms are costing you business. An AI concierge turns them into conversations.
+Find out why customers subscribe, stay or cancel — through AI-moderated conversations, not surveys.
 
-MCP server for [Perspective AI](https://getperspective.ai). An AI Concierge replaces static forms with adaptive AI conversations that understand real situations, structure key information automatically, and trigger the right next step.
-
-Rigid forms cause drop-off, weaken qualification, and strip away context. Perspective uses adaptive AI to capture structured data and trigger automation, so you understand what truly matters to your customers and can make decisions with conviction.
+MCP server for Perspective AI. Design a study, field it to your customers or a recruited audience, and read the findings, without leaving your AI client.
 
 ## What this MCP server does
 
-Once connected, your AI assistant can design conversation agents, analyze conversations, deploy embeds, and automate follow-ups directly from Claude Desktop, Claude Code, Cursor, or any MCP-compatible client. Try prompts like:
+Once connected, your AI assistant can design an interview study, test it with AI participants, share it by link, embed or invite, and analyze every conversation, from Claude, ChatGPT, Cursor, or any MCP client. Try prompts like:
 
 ```text
-Design a Concierge that qualifies pricing-page leads by budget and timeline.
+Set up exit interviews with customers who cancelled last month, then rank the fixes by revenue at risk.
 ```
 ```text
-Why are people abandoning my lead-capture concierge this week?
+What are churned customers saying about pricing? Show me the themes and the quotes behind them.
 ```
 ```text
 Whenever a conversation scores above 80 on trust, push it to HubSpot and ping #sales in Slack.
 ```
 
-See [Use cases](#use-cases) for the full workflow and [Available tools](#available-tools) for the tool surface.
+See [Use cases](#use-cases) for the full workflow and [Available tools](#available-tools) for every tool.
+
+## What the tools can change
+
+Most tools only read. These ones act outside the chat or can't be undone:
+
+- **Send email.** `participant_invite` emails an invitation to each participant you pass when `send_email` is on. Email automations send results to the addresses you set.
+- **Call and email people.** `campaign_manage` calls and emails the participants on a campaign once you start it. Calls are real phone calls.
+- **Post to other apps.** Automations deliver conversation results to Slack, HubSpot, Gmail, Google Docs, Notion, Confluence or a webhook. `automation_test` sends a real delivery.
+- **Delete or overwrite.** `automation_delete` permanently deletes an automation. `perspective_update` and `automation_update` overwrite settings, and the previous version isn't kept.
+- **Use credits.** Campaign calls and `perspective_test` (conversations with AI participants) use workspace credits.
+- **Answer as you.** `perspective_participate` records answers in your name.
+- **Change access.** `onboarding_start` can create a workspace, join one you were invited to, or ask a team's admins to let you in. `integration_manage` only returns a setup link. You connect apps in the browser.
 
 ## Connect via OAuth (recommended)
 
@@ -155,12 +165,17 @@ See the [full MCP documentation](https://getperspective.ai/docs/build/mcp) for t
 
 ## Available tools
 
-Once connected, your AI assistant can call the following 22 tools, grouped by lifecycle stage:
+Once connected, your AI assistant can call the following 41 tools, grouped by lifecycle stage:
 
-**Workspaces**
+**Workspaces & onboarding**
 - **workspace_list**: List all workspaces you can access
 - **workspace_get**: Get details for a workspace
 - **workspace_get_default**: Get your default workspace
+- **onboarding_start**: Set up a new account from inside the agent: join an invited workspace or team, or start your own
+
+**Agent Library**
+- **agent_template_search**: Search the public Agent Library for templates that fit a company, audience, or use case
+- **agent_template_get**: Get the full detail of one agent template, ready to brief `perspective_create`
 
 **Design & iterate**
 - **perspective_list**: List perspectives in a workspace, or search by name across all workspaces
@@ -168,26 +183,44 @@ Once connected, your AI assistant can call the following 22 tools, grouped by li
 - **perspective_create**: Create a new perspective from a natural-language brief
 - **perspective_respond**: Answer a follow-up question during perspective design
 - **perspective_update**: Refine a perspective with natural-language feedback
-- **perspective_await_job**: Long-poll a perspective design job to completion
+- **perspective_test**: Run the conversation with AI participants before real people take part
+- **perspective_await_job**: Long-poll a design, test, import, or explorer job to completion
 - **perspective_get_preview_link**: Get a shareable preview URL for testing before deployment
 
 **Deploy & distribute**
-- **perspective_get_embed_options**: Get embed snippets (fullpage, widget, popup, slider, float, card) and the SDK reference
+- **perspective_get_embed_options**: Get share links, embed snippets (fullpage, widget, popup, slider, float, card), and the SDK reference
+- **participant_search**: Search participants and participant groups by name or email
 - **participant_invite**: Create 48-hour magic-link invites, optionally sent via email
+- **campaign_manage**: Run an outreach campaign that calls and emails a participant list
+- **campaign_get**: Read a campaign's status, totals, and each participant's calls, emails, and outcomes
+- **perspective_participate**: Take part in a perspective as the signed-in user, one question at a time
 
 **Analyze**
+- **read_perspective_status**: Health snapshot: phase, outline state, conversation counts, insights, automations, and credit balance
 - **perspective_get_stats**: Aggregate stats and distributions over a time period
 - **perspective_list_conversations**: List conversations with filters (status, trust score, date)
 - **perspective_get_conversation**: Get full conversation details, including transcript and trust assessment
 - **perspective_get_conversations**: Token-efficient batch fetch of conversations for bulk analysis
+- **conversations_search**: Semantic search across transcripts, answered with source references
+- **conversations_explorer**: Deep read of raw transcripts for exact phrases and cross-conversation patterns, with citations
+- **conversations_data_analysis**: Read-only aggregation over conversations for exact counts, distributions, and trends
+- **read_insights**: List analyst insights on a perspective, drafts and published
+- **read_insight**: Get the full content of one insight
+- **perspective_import_conversation**: Import a transcript from a meeting or call held outside Perspective, analyzed like a native conversation
 
 **Automate**
 - **automation_list**: List automations on a perspective with status, channel, and metadata
-- **automation_create**: Create an automation (webhook, email, Slack, HubSpot)
+- **automation_create**: Create an automation (webhook, email, Slack, HubSpot, Gmail, Google Docs, Notion, Confluence)
 - **automation_update**: Update fields on an existing automation
 - **automation_delete**: Permanently delete an automation
 - **automation_test**: Run an end-to-end test against a mock conversation
-- **integration_manage**: List providers (Slack, HubSpot), connect them, and search their tools
+- **integration_manage**: List providers and their connection status, get a connect link, and search a provider's actions
+
+**Slack channels**
+- **slack_channel_search**: Search a workspace's indexed Slack channels by name
+- **slack_channel_resolve**: Confirm one Slack channel live before an automation posts to it
+- **slack_channel_refresh**: Re-index the Slack channel directory when a channel can't be found
+- **slack_channel_refresh_status**: Wait on a Slack directory refresh that's already running
 
 ## Use cases
 
@@ -200,8 +233,8 @@ Once installed, ask your AI assistant to drive the full perspective lifecycle: d
   - [**Advocate**](https://getperspective.ai/agents/advocate): Listens first, then responds on behalf of a position, brand, or cause
 
   Browse [180+ templates](https://getperspective.ai/templates) or [use cases by role and industry](https://getperspective.ai/use-cases) for inspiration. Example prompts:
-  - "Design a Concierge that qualifies pricing-page leads by budget and timeline. Keep the tone warm, not salesy."
   - "Build an Interviewer for churn research. Find out why customers left, what alternatives they chose, and what would have kept them."
+  - "Design a Concierge that qualifies pricing-page leads by budget and timeline. Keep the tone warm, not salesy."
   - "Spin up an Evaluator for 30-day onboarding feedback. What's working and what's confusing?"
   - "Set up an Advocate for our refund policy. Listen first, then explain the process without sounding defensive."
 - **Deploy & distribute**. Embed on your site or send personalized invites to specific participants:
@@ -225,6 +258,8 @@ npm run pack
 ```
 
 Outputs `perspective.mcpb` in the current directory.
+
+`npm run pack:chatgpt` builds the ChatGPT app upload from `chatgpt-app/`. See [chatgpt-app/README.md](chatgpt-app/README.md).
 
 ## Releasing
 

@@ -1,0 +1,21 @@
+{
+  "author": {
+    "name": "Perspective AI"
+  },
+  "description": "Perspective AI runs customer research as AI-moderated conversations. Instead of a survey that collects whatever the question happened to ask, an AI interviewer holds a real conversation with each person, follows up when an answer is vague, and returns both the quotes and the structured data behind them.\n\nThis app gives ChatGPT the controls. Describe the question you need answered and ChatGPT can design the study, write the interview guide, set the structured fields to capture, and launch it — by shareable link, embedded in your product, or shared with invited participants. While it runs, ChatGPT can check completion and trust scores, pull individual transcripts, search across every conversation, and run aggregate analysis without exporting anything.\n\nTypical uses:\n• Exit interviews with customers who cancelled, and the fixes ranked by revenue at risk\n• Win/loss interviews with recent buyers and lost deals\n• Onboarding and activation research with new users\n• NPS detractor and passive follow-up that explains the score\n• Concept and pricing tests before launch\n• Conversational intake that qualifies leads instead of collecting form fields\n\nBuilt for teams at tech and subscription companies — customer success, product, sales and marketing — who need to know why customers subscribe, stay or cancel, and want the answer in days rather than a quarter.\n\nRequires a Perspective AI account. Sign in with OAuth; ChatGPT works inside the workspaces you already have access to.\n\nWhat ChatGPT can change: it can email invitations to participants, call and email the people on an outreach campaign, send results to Slack, HubSpot, Gmail or a webhook through automations you set up, overwrite a study's settings, and permanently delete automations. Campaign calls and tests with AI participants use workspace credits.",
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": null,
+    "developerName": "Perspective AI",
+    "displayName": "Perspective AI",
+    "longDescription": "Perspective AI runs customer research as AI-moderated conversations. Instead of a survey that collects whatever the question happened to ask, an AI interviewer holds a real conversation with each person, follows up when an answer is vague, and returns both the quotes and the structured data behind them.\n\nThis app gives ChatGPT the controls. Describe the question you need answered and ChatGPT can design the study, write the interview guide, set the structured fields to capture, and launch it — by shareable link, embedded in your product, or shared with invited participants. While it runs, ChatGPT can check completion and trust scores, pull individual transcripts, search across every conversation, and run aggregate analysis without exporting anything.\n\nTypical uses:\n• Exit interviews with customers who cancelled, and the fixes ranked by revenue at risk\n• Win/loss interviews with recent buyers and lost deals\n• Onboarding and activation research with new users\n• NPS detractor and passive follow-up that explains the score\n• Concept and pricing tests before launch\n• Conversational intake that qualifies leads instead of collecting form fields\n\nBuilt for teams at tech and subscription companies — customer success, product, sales and marketing — who need to know why customers subscribe, stay or cancel, and want the answer in days rather than a quarter.\n\nRequires a Perspective AI account. Sign in with OAuth; ChatGPT works inside the workspaces you already have access to.\n\nWhat ChatGPT can change: it can email invitations to participants, call and email the people on an outreach campaign, send results to Slack, HubSpot, Gmail or a webhook through automations you set up, overwrite a study's settings, and permanently delete automations. Campaign calls and tests with AI participants use workspace credits.",
+    "privacyPolicyURL": "https://getperspective.ai/privacy",
+    "shortDescription": "AI interviews with customers",
+    "supportURL": "https://getperspective.ai/contact",
+    "termsOfServiceURL": "https://getperspective.ai/terms",
+    "websiteURL": "https://getperspective.ai"
+  },
+  "name": "app-69f853f6fe608191a7502617434a91f2",
+  "version": "1.1.1"
+}

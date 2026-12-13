@@ -3,8 +3,8 @@
   "name": "perspective",
   "display_name": "Perspective AI",
   "version": "0.0.8",
-  "description": "An AI Concierge replaces static forms with adaptive AI conversations that understand real situations, structure key information automatically, and trigger the right next step.",
-  "long_description": "Perspective AI replaces static surveys, forms, and manual interviews with intelligent AI agents (Concierge, Interviewer, Evaluator, Advocate) that have natural, deep conversations with your customers, then synthesizes the results into actionable insights. With this extension, your AI assistant can create conversation agents, analyze conversations, deploy embeds, and automate follow-ups without leaving your IDE or desktop client.",
+  "description": "Find out why customers subscribe, stay or cancel. Design and field AI-moderated interviews with your customers, then read the themes and the transcripts behind them.",
+  "long_description": "Perspective AI runs customer research as AI-moderated conversations. Instead of a survey that collects whatever the question happened to ask, an AI interviewer holds a real conversation with each person, follows up when an answer is vague, and returns both the quotes and the structured data behind them.\n\nThis connector gives Claude the controls. Describe the question you need answered and Claude can design the study, write the interview guide, set the structured fields to capture, and launch it — by shareable link, embedded in your product, or shared with invited participants. While it runs, Claude can check completion and trust scores, pull individual transcripts, search across every conversation, and run aggregate analysis without exporting anything.\n\nTypical uses:\n• Exit interviews with customers who cancelled, and the fixes ranked by revenue at risk\n• Win/loss interviews with recent buyers and lost deals\n• Onboarding and activation research with new users\n• NPS detractor and passive follow-up that explains the score\n• Concept and pricing tests before launch\n• Conversational intake that qualifies leads instead of collecting form fields\n\nBuilt for teams at tech and subscription companies — customer success, product, sales and marketing — who need to know why customers subscribe, stay or cancel, and want the answer in days rather than a quarter.\n\nRequires a Perspective AI account. Sign in with OAuth; Claude works inside the workspaces you already have access to.\n\nWhat Claude can change: it can email invitations to participants, call and email the people on an outreach campaign, send results to Slack, HubSpot, Gmail or a webhook through automations you set up, overwrite a study's settings, and permanently delete automations. Campaign calls and tests with AI participants use workspace credits.",
   "author": {
     "name": "Perspective AI",
     "email": "support@getperspective.ai",
@@ -62,6 +62,18 @@
       "description": "Get your default workspace"
     },
     {
+      "name": "onboarding_start",
+      "description": "Set up a new account from inside the agent: join an invited workspace or team, or start your own"
+    },
+    {
+      "name": "agent_template_search",
+      "description": "Search the public Agent Library for templates that fit a company, audience, or use case"
+    },
+    {
+      "name": "agent_template_get",
+      "description": "Get the full detail of one agent template, ready to brief perspective_create"
+    },
+    {
       "name": "perspective_list",
       "description": "List perspectives in a workspace, or search by name across all workspaces"
     },
@@ -82,8 +94,12 @@
       "description": "Refine a perspective with natural-language feedback"
     },
     {
+      "name": "perspective_test",
+      "description": "Run the conversation with AI participants before real people take part"
+    },
+    {
       "name": "perspective_await_job",
-      "description": "Long-poll a perspective design job to completion"
+      "description": "Long-poll a design, test, import, or explorer job to completion"
     },
     {
       "name": "perspective_get_preview_link",
@@ -91,15 +107,39 @@
     },
     {
       "name": "perspective_get_embed_options",
-      "description": "Get embed snippets (fullpage, widget, popup, slider, float, card) and the SDK reference"
+      "description": "Get share links, embed snippets (fullpage, widget, popup, slider, float, card), and the SDK reference"
+    },
+    {
+      "name": "participant_search",
+      "description": "Search participants and participant groups by name or email"
+    },
+    {
+      "name": "participant_invite",
+      "description": "Create 48-hour magic-link invites, optionally sent via email"
+    },
+    {
+      "name": "campaign_manage",
+      "description": "Run an outreach campaign that calls and emails a participant list"
+    },
+    {
+      "name": "campaign_get",
+      "description": "Read a campaign's status, totals, and each participant's calls, emails, and outcomes"
+    },
+    {
+      "name": "perspective_participate",
+      "description": "Take part in a perspective as the signed-in user, one question at a time"
+    },
+    {
+      "name": "read_perspective_status",
+      "description": "Health snapshot: phase, outline state, conversation counts, insights, automations, and credit balance"
     },
     {
       "name": "perspective_get_stats",
-      "description": "Aggregate stats and distributions over a time window"
+      "description": "Aggregate stats and distributions over a time period"
     },
     {
       "name": "perspective_list_conversations",
-      "description": "List conversations with filters by status, trust score, and date"
+      "description": "List conversations with filters (status, trust score, date)"
     },
     {
       "name": "perspective_get_conversation",
@@ -110,16 +150,36 @@
       "description": "Token-efficient batch fetch of conversations for bulk analysis"
     },
     {
-      "name": "participant_invite",
-      "description": "Create 48-hour magic-link invites for participants, optionally sent via email"
+      "name": "conversations_search",
+      "description": "Semantic search across transcripts, answered with source references"
+    },
+    {
+      "name": "conversations_explorer",
+      "description": "Deep read of raw transcripts for exact phrases and cross-conversation patterns, with citations"
+    },
+    {
+      "name": "conversations_data_analysis",
+      "description": "Read-only aggregation over conversations for exact counts, distributions, and trends"
+    },
+    {
+      "name": "read_insights",
+      "description": "List analyst insights on a perspective, drafts and published"
+    },
+    {
+      "name": "read_insight",
+      "description": "Get the full content of one insight"
+    },
+    {
+      "name": "perspective_import_conversation",
+      "description": "Import a transcript from a meeting or call held outside Perspective, analyzed like a native conversation"
     },
     {
       "name": "automation_list",
-      "description": "List automations on a perspective with status and metadata"
+      "description": "List automations on a perspective with status, channel, and metadata"
     },
     {
       "name": "automation_create",
-      "description": "Create an automation (webhook, email, Slack, HubSpot)"
+      "description": "Create an automation (webhook, email, Slack, HubSpot, Gmail, Google Docs, Notion, Confluence)"
     },
     {
       "name": "automation_update",
@@ -131,11 +191,27 @@
     },
     {
       "name": "automation_test",
-      "description": "Run an end-to-end test of an automation against a mock conversation"
+      "description": "Run an end-to-end test against a mock conversation"
     },
     {
       "name": "integration_manage",
-      "description": "List providers (Slack, HubSpot), connect them, and search their tools"
+      "description": "List providers and their connection status, get a connect link, and search a provider's actions"
+    },
+    {
+      "name": "slack_channel_search",
+      "description": "Search a workspace's indexed Slack channels by name"
+    },
+    {
+      "name": "slack_channel_resolve",
+      "description": "Confirm one Slack channel live before an automation posts to it"
+    },
+    {
+      "name": "slack_channel_refresh",
+      "description": "Re-index the Slack channel directory when a channel can't be found"
+    },
+    {
+      "name": "slack_channel_refresh_status",
+      "description": "Wait on a Slack directory refresh that's already running"
     }
   ],
   "prompts_generated": true
