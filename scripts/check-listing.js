@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fails when listing copy is over a directory's character limit. The MCP
+// Checks listing character limits and preserves the existing app's auth. The MCP
 // Registry rejects an over-long description with a 422 only after the release
 // tag is pushed, so this runs before `npm version` and before packing the
 // ChatGPT app.
@@ -28,6 +28,18 @@ for (const [file, field, value, limit] of checks) {
     console.error(`✗ ${file} ${field}: ${length} / ${limit}`);
   } else {
     console.log(`✓ ${file} ${field}: ${length} / ${limit}`);
+  }
+}
+
+// This ZIP updates an app with an existing MCP connection. The portal rejects
+// auth overrides here; authentication is managed through that existing app.
+const servers = read("chatgpt-app/.mcp.json").mcpServers;
+for (const [name, server] of Object.entries(servers)) {
+  if (server.extensions?.["com.openai"]?.auth !== undefined) {
+    failed = true;
+    console.error(
+      `✗ chatgpt-app .mcp.json ${name}: remove auth overrides to reuse the existing MCP connection`,
+    );
   }
 }
 process.exit(failed ? 1 : 0);

@@ -17,7 +17,10 @@ VERSION=$(node -p "require('./$MANIFEST').version")
 OUT="$PWD/$NAME-$VERSION.zip"
 
 rm -f "$OUT"
-# The platform reads .codex-plugin/plugin.json from the ZIP root.
-(cd chatgpt-app && zip -q -X -D -r "$OUT" .codex-plugin)
+# Package the supported Codex layout directly at the ZIP root, including
+# every referenced resource. Explicit paths keep local files out of the upload;
+# -MM fails instead of silently omitting a missing or unreadable input.
+(cd chatgpt-app && zip -q -X -D -MM "$OUT" \
+  .codex-plugin/plugin.json .mcp.json assets/icon.png)
 
 echo "Built $OUT"
