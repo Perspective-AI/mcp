@@ -12,7 +12,10 @@ assets/icon.png
 
 The manifest contains the listing text and references the bundled MCP
 configuration and icon. `.mcp.json` declares `https://getperspective.ai/mcp`
-and its public OAuth endpoints with Dynamic Client Registration.
+without authentication overrides. This package updates an app that already
+has authentication configured; the portal rejects ZIP auth overrides for it.
+Keep authentication settings on the existing app and omit
+`extensions.com.openai.auth` from `.mcp.json` to reuse its connection.
 The tools themselves come from that hosted server when a reviewer runs
 **Scan Tools**. No credentials are bundled.
 
@@ -21,7 +24,8 @@ The tools themselves come from that hosted server when a reviewer runs
 1. Edit `.codex-plugin/plugin.json`. For a new release, bump `version` past
    the one the platform last accepted. Local rebuilds keep the same version.
 2. Run `npm run pack:chatgpt` from the repo root. It checks the character limits
-   (displayName and shortDescription 30, developerName 80, longDescription 4,000)
+   (displayName and shortDescription 30, developerName 80, longDescription 4,000),
+   rejects authentication overrides for the existing app,
    and writes `app-69f853f6fe608191a7502617434a91f2-<version>.zip`, including
    the MCP configuration and the 512 × 512 PNG used for both listing and composer.
 3. Upload the ZIP as a new version on the OpenAI platform, then rescan tools and

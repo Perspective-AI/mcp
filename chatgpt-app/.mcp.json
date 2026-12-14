@@ -1,24 +1,7 @@
 {
   "mcpServers": {
     "perspective": {
-      "url": "https://getperspective.ai/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://getperspective.ai/api/oauth/authorize",
-            "tokenUrl": "https://getperspective.ai/api/oauth/token",
-            "registrationUrl": "https://getperspective.ai/api/oauth/register",
-            "client": {
-              "mode": "dcr"
-            },
-            "defaultScopes": [
-              "mcp",
-              "offline_access"
-            ]
-          }
-        }
-      }
+      "url": "https://getperspective.ai/mcp"
     }
   }
 }
