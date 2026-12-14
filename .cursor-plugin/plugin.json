@@ -1,7 +1,7 @@
 {
   "name": "perspective-ai",
   "description": "Find out why customers subscribe, stay or cancel. Design and field AI-moderated interviews with your customers, then read the themes and the transcripts behind them.",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "author": {
     "name": "Perspective AI",
     "email": "support@getperspective.ai"
