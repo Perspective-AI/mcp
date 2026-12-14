@@ -1,6 +1,6 @@
 {
   "name": "perspective-ai",
-  "description": "An AI Concierge replaces static forms with adaptive AI conversations that understand real situations, structure key information automatically, and trigger the right next step.",
+  "description": "Find out why customers subscribe, stay or cancel. Design and field AI-moderated interviews with your customers, then read the themes and the transcripts behind them.",
   "version": "0.0.8",
   "author": {
     "name": "Perspective AI",
@@ -13,13 +13,16 @@
     "mcp",
     "mcp-server",
     "perspective-ai",
-    "ai-concierge",
     "conversational-ai",
-    "forms",
     "lead-qualification",
     "customer-feedback",
     "surveys",
-    "interviews"
+    "interviews",
+    "customer-research",
+    "customer-interviews",
+    "ai-interviews",
+    "churn",
+    "win-loss"
   ],
   "logo": "assets/logo-light.svg",
   "skills": "skills"

@@ -1,57 +1,40 @@
 ---
 name: perspective-mcp
-description: Use Perspective AI MCP to design conversation agents, analyze conversations, deploy embeds, and automate follow-ups. Use when working with forms, surveys, customer interviews, lead qualification, or conversational AI.
+description: Use Perspective AI MCP to design, field and analyze AI-moderated customer interviews. Use for customer research such as churn and exit interviews, win/loss, onboarding research, NPS follow-up, concept and pricing tests, and conversational lead intake, and for reading the themes, quotes and structured data those conversations produce.
 ---
 
 # Perspective AI MCP
 
-Use this MCP server to work with Perspective AI's conversational AI platform. Perspective replaces static forms and surveys with adaptive AI conversations.
+Perspective AI runs customer research as AI-moderated conversations. An AI interviewer talks with each participant, follows up on vague answers, and returns quotes plus structured data. This server lets you design the study, launch it and analyze the results from the chat.
 
 ## When to use
 
-Use Perspective AI MCP when you need to:
+- **Design a study.** Create a perspective from a one-sentence brief or an Agent Library template (`agent_template_search`), answer the design agent's follow-ups, and revise the outline. Agent types are Interviewer (research), Concierge (intake and lead qualification), Evaluator (feedback) and Advocate (responds on behalf of a position).
+- **Test before launch.** Run the conversation with AI participants (`perspective_test`) and suggest outline changes from what they said.
+- **Launch.** Get a share link or embed snippet (`perspective_get_embed_options`), create invite links (`participant_invite`), or run an outreach campaign that calls and emails a participant list (`campaign_manage`).
+- **Analyze.** Check status and completion (`read_perspective_status`), read transcripts, search themes across conversations (`conversations_search`), read raw transcripts in depth (`conversations_explorer`), count and cross-tab structured fields (`conversations_data_analysis`), and read analyst insights (`read_insights`). Import interviews held elsewhere from their transcripts (`perspective_import_conversation`).
+- **Automate.** Send results to Slack, HubSpot, Gmail, Google Docs, Notion, Confluence or a webhook (`automation_create`), and find Slack channels to post to (`slack_channel_search`, `slack_channel_resolve`).
 
-- **Design conversation agents**: Create Concierge (lead qualification), Interviewer (qualitative research), Evaluator (feedback surveys), or Advocate (position representation) agents
-- **Analyze conversations**: Pull conversation transcripts, trust scores, and identify drop-off patterns
-- **Deploy embeds**: Get embed snippets (fullpage, widget, popup, slider, float, card) for websites
-- **Automate workflows**: Create automations (webhooks, email, Slack, HubSpot) triggered by conversation events
-- **Manage participants**: Send magic-link invites to specific users
+## Confirm before these
 
-## Available capabilities
+Ask the user before any call that acts outside the chat or can't be undone:
 
-Once connected via OAuth, you can:
+- `participant_invite` with `send_email`, which emails every participant passed
+- `campaign_manage` start or contact, which places real calls and sends emails
+- `automation_test`, which sends a real delivery
+- `automation_delete`, which permanently deletes an automation
+- `perspective_update` and `automation_update`, which overwrite settings without keeping the old version
+- `perspective_test` and campaign calls, which use workspace credits
+- `perspective_participate` start, which records answers in the user's name (confirming once at the start covers the answers that follow)
 
-### Design & iterate
-- List and search perspectives across workspaces
-- Create new perspectives from natural-language descriptions
-- Refine perspectives with conversational feedback
-- Get preview links for testing before deployment
+## Example prompts
 
-### Deploy & distribute
-- Get embed options with code snippets
-- Send personalized participant invitations
-
-### Analyze
-- Get aggregate statistics and distributions
-- List and filter conversations by status, trust score, date
-- Retrieve full conversation details with transcripts
-- Batch fetch conversations for bulk analysis
-
-### Automate
-- List, create, update, and delete automations
-- Test automations against mock conversations
-- Manage integrations (Slack, HubSpot)
-
-## Example use cases
-
-Ask your assistant to:
-
-- "Design a Concierge that qualifies pricing-page leads by budget and timeline"
-- "Why are people abandoning my lead-capture concierge this week?"
-- "Give me the popup embed snippet for my concierge"
-- "Whenever a conversation scores above 80 on trust, push it to HubSpot and ping #sales in Slack"
-- "Invite our 20 design partners to my beta-feedback perspective"
+- "Set up exit interviews with customers who cancelled last month, then rank the fixes by revenue at risk."
+- "What are churned customers saying about pricing? Show me the themes and the quotes behind them."
+- "Build a win/loss study for deals we closed or lost this quarter and give me the link to share."
+- "Give me the popup embed snippet for my onboarding interview."
+- "Whenever a conversation scores above 80 on trust, push it to HubSpot and ping #sales in Slack."
 
 ## Authentication
 
-The MCP server uses OAuth authentication. On first use, your client will open a browser window to complete the OAuth flow. Tokens are managed automatically and can be revoked at Settings → Connected Apps in your Perspective workspace.
+The server uses OAuth. On first use your client opens a browser window to sign in to Perspective. Revoke access any time under Settings → Connected Apps in your Perspective workspace. New users can create their account from the chat with `onboarding_start`.
