@@ -74,6 +74,16 @@ Add to your `mcp.json`:
 }
 ```
 
+### Antigravity
+
+Install the plugin from this repository:
+
+```bash
+agy plugin install https://github.com/Perspective-AI/mcp
+```
+
+The plugin includes the MCP server configuration and the same skill as the Cursor plugin. Antigravity opens a browser sign-in the first time it connects.
+
 ### Claude Code
 
 ```bash
