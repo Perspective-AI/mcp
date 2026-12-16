@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "perspective-ai",
+  "displayName": "Perspective AI",
+  "version": "0.0.9",
+  "description": "Find out why customers subscribe, stay or cancel. Design and field AI-moderated interviews with your customers, then read the themes and the transcripts behind them.",
+  "logo": "icon.png",
+  "suggestedPrompts": [
+    "Set up exit interviews with customers who cancelled last month, then rank the fixes by revenue at risk.",
+    "What are churned customers saying about pricing? Show me the themes and the quotes behind them.",
+    "Whenever a conversation scores above 80 on trust, push it to HubSpot and ping #sales in Slack."
+  ],
+  "author": {
+    "name": "Perspective AI",
+    "email": "support@getperspective.ai",
+    "url": "https://getperspective.ai"
+  },
+  "homepage": "https://getperspective.ai/docs/build/mcp",
+  "repository": "https://github.com/Perspective-AI/mcp",
+  "license": "MIT",
+  "keywords": [
+    "customer-research",
+    "customer-interviews",
+    "ai-interviews",
+    "customer-feedback",
+    "surveys",
+    "churn",
+    "win-loss"
+  ]
+}
