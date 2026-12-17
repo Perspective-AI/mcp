@@ -1,6 +1,6 @@
 ---
 name: perspective-mcp
-description: Use Perspective AI MCP to design, field and analyze AI-moderated customer interviews. Use for customer research such as churn and exit interviews, win/loss, onboarding research, NPS follow-up, concept and pricing tests, and conversational lead intake, and for reading the themes, quotes and structured data those conversations produce.
+description: Use Perspective AI MCP to design, field and analyze AI-moderated customer interviews. Use for customer research such as churn and exit interviews, win/loss, onboarding research, NPS follow-up, concept and pricing tests, and conversational lead intake, and for reading the themes, quotes and structured data those conversations produce. Don't use it for web or market research, for forms and surveys in other tools, or for data that didn't come from Perspective conversations.
 ---
 
 # Perspective AI MCP
