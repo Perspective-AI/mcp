@@ -25,5 +25,6 @@
     "win-loss"
   ],
   "logo": "assets/logo-light.svg",
-  "skills": "skills"
+  "skills": "skills",
+  "mcpServers": "./.cursor-plugin/mcp.json"
 }
