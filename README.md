@@ -288,5 +288,4 @@ Bumps version, commits, tags, and pushes. GitHub Action creates the release.
 
 ## Badges
 
-[![Smithery badge](https://smithery.ai/badge/perspective-ai/concierge)](https://smithery.ai/servers/perspective-ai/concierge)
 [![Glama MCP server](https://glama.ai/mcp/servers/Perspective-AI/mcp/badges/score.svg)](https://glama.ai/mcp/servers/Perspective-AI/mcp)
