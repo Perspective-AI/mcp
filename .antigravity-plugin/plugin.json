@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "perspective-ai",
   "displayName": "Perspective AI",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "Find out why customers subscribe, stay or cancel. Design and field AI-moderated interviews with your customers, then read the themes and the transcripts behind them.",
   "logo": "icon.png",
   "suggestedPrompts": [
